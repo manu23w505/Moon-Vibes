@@ -1,0 +1,197 @@
+
+body {
+    background-color:  #0a0a0c;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+img {
+    max-width: 25%;
+    border-radius: 50px;
+}
+
+/* Navbar Estilo Cristal */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: #0a0a0c;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #7b2cbf;
+}
+
+/* Grid Asimétrica (Bento Box) */
+.gallery-container {
+    padding: 50px;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 300px);
+    gap: 20px;
+}
+
+.item {
+    background: #1a1a1e;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.item:hover {
+    transform: scale(1.02);
+    border-color: #7b2cbf;
+}
+
+.large { grid-column: span 2; grid-row: span 2; background: linear-gradient(45deg, #240046, #7b2cbf); }
+.medium { grid-column: span 2; }
+.small { grid-column: span 1; }
+
+/* Footer */
+footer {
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 50px;
+}
+
+.vinilos{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+    margin-top: 20px;
+    background-image: url("../image/vinilos.png");
+    ;
+}
+.vinilos:hover {
+    background-color: rgba(123, 44, 191, 0.3);
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+.album {
+    display: flex;
+    justify-content: end;
+    background-position: center;
+    background-size: cover;
+    gap: 20px;
+    color: white;
+    margin-top: 10px;
+    background-image: url("../image/album.png");
+}
+.album:hover {
+    background-color: rgba(123, 44, 191, 0.3);
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.cassette {
+    background-size: cover;
+    background-position: center;
+    gap: 20px;
+    color: white;
+    margin-top: 20px;
+    background-image: url("../image/cassette.png");
+}
+.cassette:hover {
+    background-color: rgba(123, 44, 191, 0.3);
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.carousel {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 400px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.carousel-container {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    display: none; /* Ocultos por defecto */
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide.active {
+    display: block; /* Solo se muestra el activo */
+    animation: fade 0.8s ease-in-out;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen sin deformar */
+    filter: brightness(0.6);
+}
+
+.slide-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+}
+
+.slide-text h2 {
+    font-size: 3rem;
+    color: #7b2cbf;
+    margin-bottom: 5px;
+}
+
+/* Botones prev/next */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(123, 44, 191, 0.3);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.prev:hover, .next:hover { background: #7b2cbf; }
+.prev { left: 20px; }
+.next { right: 20px; }
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
